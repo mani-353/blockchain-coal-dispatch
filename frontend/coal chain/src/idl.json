@@ -1,0 +1,673 @@
+{
+    "version": "0.1.0",
+    "name": "coal_dispatch_combined",
+    "instructions": [
+        {
+            "name": "initializeCompany",
+            "accounts": [
+                {
+                    "name": "profile",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "authority",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": []
+        },
+        {
+            "name": "initializeDispatch",
+            "accounts": [
+                {
+                    "name": "dispatch",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "senderProfile",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "receiverProfile",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "vehicleAccount",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "counter",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "registry",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "sender",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "receiver",
+                    "isMut": false,
+                    "isSigner": false
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": [
+                {
+                    "name": "totalLoadTons",
+                    "type": "u32"
+                },
+                {
+                    "name": "costPerTon",
+                    "type": "u64"
+                },
+                {
+                    "name": "driverName",
+                    "type": "string"
+                },
+                {
+                    "name": "vehicleNumber",
+                    "type": "string"
+                },
+                {
+                    "name": "material",
+                    "type": "string"
+                },
+                {
+                    "name": "destinationLat",
+                    "type": "f64"
+                },
+                {
+                    "name": "destinationLng",
+                    "type": "f64"
+                },
+                {
+                    "name": "sourceLat",
+                    "type": "f64"
+                },
+                {
+                    "name": "sourceLng",
+                    "type": "f64"
+                }
+            ]
+        },
+        {
+            "name": "lockPayment",
+            "accounts": [
+                {
+                    "name": "dispatch",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "senderProfile",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "receiverProfile",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "receiver",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "escrow",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": []
+        },
+        {
+            "name": "storeSensorData",
+            "accounts": [
+                {
+                    "name": "ledger",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "dispatch",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "authority",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": [
+                {
+                    "name": "weight",
+                    "type": "f32"
+                },
+                {
+                    "name": "latitude",
+                    "type": "f64"
+                },
+                {
+                    "name": "longitude",
+                    "type": "f64"
+                }
+            ]
+        },
+        {
+            "name": "confirmDelivery",
+            "accounts": [
+                {
+                    "name": "dispatch",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "senderProfile",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "escrow",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "ledger",
+                    "isMut": false,
+                    "isSigner": false
+                },
+                {
+                    "name": "sender",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "receiver",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": [
+                {
+                    "name": "latitude",
+                    "type": "f64"
+                },
+                {
+                    "name": "longitude",
+                    "type": "f64"
+                }
+            ]
+        },
+        {
+            "name": "revertDispatch",
+            "accounts": [
+                {
+                    "name": "dispatch",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "senderProfile",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "escrow",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "receiver",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                },
+                {
+                    "name": "sender",
+                    "isMut": false,
+                    "isSigner": true
+                }
+            ],
+            "args": []
+        },
+        {
+            "name": "initializeCounter",
+            "accounts": [
+                {
+                    "name": "counter",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "authority",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": []
+        },
+        {
+            "name": "initializeRegistry",
+            "accounts": [
+                {
+                    "name": "registry",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "authority",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": []
+        },
+        {
+            "name": "initializeLedger",
+            "accounts": [
+                {
+                    "name": "ledger",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "authority",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": [
+                {
+                    "name": "dispatchId",
+                    "type": "u64"
+                }
+            ]
+        },
+        {
+            "name": "initializeVehicle",
+            "accounts": [
+                {
+                    "name": "vehicleAccount",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "authority",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": [
+                {
+                    "name": "vehicleNumber",
+                    "type": "string"
+                }
+            ]
+        }
+    ],
+    "accounts": [
+        {
+            "name": "CompanyProfile",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "authority",
+                        "type": "publicKey"
+                    },
+                    {
+                        "name": "totalDispatches",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "pendingDispatches",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "inTransitDispatches",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "deliveredDispatches",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "totalRevenue",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "totalLoad",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "dispatchIds",
+                        "type": {
+                            "vec": "u64"
+                        }
+                    },
+                    {
+                        "name": "notifications",
+                        "type": {
+                            "vec": {
+                                "defined": "DispatchNotification"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Dispatch",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "id",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "sender",
+                        "type": "publicKey"
+                    },
+                    {
+                        "name": "receiver",
+                        "type": "publicKey"
+                    },
+                    {
+                        "name": "totalLoadTons",
+                        "type": "u32"
+                    },
+                    {
+                        "name": "costPerTon",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "totalCost",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "gpsConfirmed",
+                        "type": "bool"
+                    },
+                    {
+                        "name": "loadValidated",
+                        "type": "bool"
+                    },
+                    {
+                        "name": "isPaymentReleased",
+                        "type": "bool"
+                    },
+                    {
+                        "name": "createdAt",
+                        "type": "i64"
+                    },
+                    {
+                        "name": "driverName",
+                        "type": "string"
+                    },
+                    {
+                        "name": "vehicleNumber",
+                        "type": "string"
+                    },
+                    {
+                        "name": "material",
+                        "type": "string"
+                    },
+                    {
+                        "name": "status",
+                        "type": {
+                            "defined": "DispatchStatus"
+                        }
+                    },
+                    {
+                        "name": "destinationLat",
+                        "type": "f64"
+                    },
+                    {
+                        "name": "destinationLng",
+                        "type": "f64"
+                    },
+                    {
+                        "name": "sourceLat",
+                        "type": "f64"
+                    },
+                    {
+                        "name": "sourceLng",
+                        "type": "f64"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "DispatchLedger",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "dispatchId",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "entries",
+                        "type": {
+                            "vec": {
+                                "defined": "SensorEntry"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "name": "DispatchCounter",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "count",
+                        "type": "u64"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "DispatchRegistry",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "allDispatchIds",
+                        "type": {
+                            "vec": "u64"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "name": "VehicleAccount",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "vehicleNumber",
+                        "type": "string"
+                    },
+                    {
+                        "name": "dispatchIds",
+                        "type": {
+                            "vec": "u64"
+                        }
+                    }
+                ]
+            }
+        }
+    ],
+    "types": [
+        {
+            "name": "DispatchNotification",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "dispatchId",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "sender",
+                        "type": "publicKey"
+                    },
+                    {
+                        "name": "message",
+                        "type": "string"
+                    },
+                    {
+                        "name": "timestamp",
+                        "type": "i64"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "SensorEntry",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "timestamp",
+                        "type": "i64"
+                    },
+                    {
+                        "name": "weight",
+                        "type": "f32"
+                    },
+                    {
+                        "name": "latitude",
+                        "type": "f64"
+                    },
+                    {
+                        "name": "longitude",
+                        "type": "f64"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "DispatchStatus",
+            "type": {
+                "kind": "enum",
+                "variants": [
+                    {
+                        "name": "Pending"
+                    },
+                    {
+                        "name": "InTransit"
+                    },
+                    {
+                        "name": "Delivered"
+                    },
+                    {
+                        "name": "Failed"
+                    },
+                    {
+                        "name": "Cancelled"
+                    }
+                ]
+            }
+        }
+    ],
+    "errors": [
+        {
+            "code": 6000,
+            "name": "InsufficientFunds",
+            "msg": "Insufficient funds for locking payment."
+        },
+        {
+            "code": 6001,
+            "name": "AlreadyPaid",
+            "msg": "Payment already released."
+        },
+        {
+            "code": 6002,
+            "name": "LocationMismatch",
+            "msg": "Destination coordinates do not match."
+        },
+        {
+            "code": 6003,
+            "name": "InvalidStatus",
+            "msg": "Invalid dispatch status for this operation."
+        },
+        {
+            "code": 6004,
+            "name": "UnauthorizedSender",
+            "msg": "Unauthorized sender."
+        },
+        {
+            "code": 6005,
+            "name": "VehicleNotFound",
+            "msg": "Vehicle not found."
+        }
+    ]
+}
