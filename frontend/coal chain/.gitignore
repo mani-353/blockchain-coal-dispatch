@@ -11,8 +11,8 @@ node_modules
 dist
 dist-ssr
 *.local
-src/firebaseConfig.ts
 src/api
+.env
 
 # Editor directories and files
 .vscode/*
